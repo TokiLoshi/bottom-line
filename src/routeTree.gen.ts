@@ -9,10 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as GalapagosRouteImport } from './routes/galapagos'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoPosthogRouteImport } from './routes/demo/posthog'
 
+const GalapagosRoute = GalapagosRouteImport.update({
+  id: '/galapagos',
+  path: '/galapagos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -32,35 +38,46 @@ const DemoPosthogRoute = DemoPosthogRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/galapagos': typeof GalapagosRoute
   '/demo/posthog': typeof DemoPosthogRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/galapagos': typeof GalapagosRoute
   '/demo/posthog': typeof DemoPosthogRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/galapagos': typeof GalapagosRoute
   '/demo/posthog': typeof DemoPosthogRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/demo/posthog'
+  fullPaths: '/' | '/about' | '/galapagos' | '/demo/posthog'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/demo/posthog'
-  id: '__root__' | '/' | '/about' | '/demo/posthog'
+  to: '/' | '/about' | '/galapagos' | '/demo/posthog'
+  id: '__root__' | '/' | '/about' | '/galapagos' | '/demo/posthog'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  GalapagosRoute: typeof GalapagosRoute
   DemoPosthogRoute: typeof DemoPosthogRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/galapagos': {
+      id: '/galapagos'
+      path: '/galapagos'
+      fullPath: '/galapagos'
+      preLoaderRoute: typeof GalapagosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  GalapagosRoute: GalapagosRoute,
   DemoPosthogRoute: DemoPosthogRoute,
 }
 export const routeTree = rootRouteImport

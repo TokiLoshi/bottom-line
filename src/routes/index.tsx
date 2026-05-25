@@ -43,6 +43,9 @@ function App() {
               {title}
             </h2>
             <p className="m-0 text-sm text-[var(--sea-ink-soft)]">{desc}</p>
+            <a href="/galapagos">
+              <p>visit</p>
+            </a>
           </article>
         ))}
       </section>
